@@ -1,0 +1,42 @@
+1-Déclarer les contrôleurs
+final TextEditingController _ctrl1 = TextEditingController();
+final TextEditingController _ctrl2 = TextEditingController();
+double _resultat = 0;
+
+2-Créer les deux TextField avec leurs contrôleurs
+TextField(
+  controller: _ctrl1,
+  keyboardType: TextInputType.number,
+  decoration: InputDecoration(labelText: 'Nombre 1'),
+),
+TextField(
+  controller: _ctrl2,
+  keyboardType: TextInputType.number,
+  decoration: InputDecoration(labelText: 'Nombre 2'),
+),
+
+3-Convertir avec double.parse et additionner
+void _calculer() {
+  setState(() {
+    double n1 = double.parse(_ctrl1.text);
+    double n2 = double.parse(_ctrl2.text);
+    _resultat = n1 + n2;
+  });
+}
+double.parse() convertit la chaîne en nombre réel. Utiliser int.parse() pour des entiers uniquement.
+
+4-Bouton et affichage du résultat
+ElevatedButton(
+  onPressed: _calculer,
+  child: Text('Additionner'),
+),
+Text('Résultat : $_resultat')
+
+5-Libérer les contrôleurs
+@override
+void dispose() {
+  _ctrl1.dispose();
+  _ctrl2.dispose();
+  super.dispose();
+}
+→ Toujours appeler dispose() pour éviter les fuites mémoire.

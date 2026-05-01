@@ -1,0 +1,40 @@
+Propriétés principales de InputDecoration :
+-labelText
+Label flottant au-dessus du champ
+-hintText
+Texte indicatif grisé dans le champ
+-prefixIcon
+Icône à gauche du champ
+-suffixIcon
+Icône à droite (ex: effacer)
+-border
+Style de bordure du champ
+-errorText
+Message d'erreur en rouge
+-helperText
+Texte d'aide sous le champ
+-filled / fillColor
+Fond coloré du champ
+
+
+Exemple complet avec plusieurs propriétés
+TextField(
+  decoration: InputDecoration(
+    labelText: 'Email',
+    hintText: 'exemple@mail.com',
+    helperText: 'Entrez votre adresse email',
+    errorText: null, // ou 'Email invalide'
+    prefixIcon: Icon(Icons.email),
+    suffixIcon: Icon(Icons.clear),
+    filled: true,
+    fillColor: Colors.blue[50],
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderSide: BorderSide(color: Colors.blue, width: 2),
+      borderRadius: BorderRadius.circular(12),
+    ),
+  ),
+  keyboardType: TextInputType.emailAddress,
+)

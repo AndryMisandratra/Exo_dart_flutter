@@ -1,0 +1,48 @@
+Plusieurs TextField dans un seul Container avec Column
+Container(
+  padding: EdgeInsets.all(16),
+  margin: EdgeInsets.all(20),
+  decoration: BoxDecoration(
+    color: Colors.grey[100],
+    borderRadius: BorderRadius.circular(12),
+    border: Border.all(color: Colors.grey),
+  ),
+  child: Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      TextField(
+        decoration: InputDecoration(
+          labelText: 'Nom',
+          prefixIcon: Icon(Icons.person),
+          border: OutlineInputBorder(),
+        ),
+      ),
+      SizedBox(height: 12),
+      TextField(
+        decoration: InputDecoration(
+          labelText: 'Prénom',
+          prefixIcon: Icon(Icons.person_outline),
+          border: OutlineInputBorder(),
+        ),
+      ),
+      SizedBox(height: 12),
+      TextField(
+        decoration: InputDecoration(
+          labelText: 'Email',
+          prefixIcon: Icon(Icons.email),
+          border: OutlineInputBorder(),
+        ),
+        keyboardType: TextInputType.emailAddress,
+      ),
+      SizedBox(height: 12),
+      TextField(
+        decoration: InputDecoration(
+          labelText: 'Téléphone',
+          prefixIcon: Icon(Icons.phone),
+          border: OutlineInputBorder(),
+        ),
+        keyboardType: TextInputType.phone,
+      ),
+    ],
+  ),
+)

@@ -1,0 +1,39 @@
+Pour centrer un champ de texte dans un conteneur dans Flutter on peut :
+Méthode 1: Envelopperle TextField dans un widget centrer
+Container(
+  width: double.infinity,
+  height: 200,
+  color: Colors.grey[200],
+  child: Center(
+    child: SizedBox(
+      width: 250,
+      child: TextField(
+        decoration: InputDecoration(
+          labelText: 'Votre texte',
+          border: OutlineInputBorder(),
+        ),
+      ),
+    ),
+  ),
+)
+Le widget Center centre son enfant horizontalement et verticalement dans le Container. Simple et lisible.
+
+Méthode 2: Utiliser un Align avec Alignment.centrer
+Container(
+  width: double.infinity,
+  height: 200,
+  color: Colors.grey[200],
+  child: Align(
+    alignment: Alignment.center,
+    child: SizedBox(
+      width: 250,
+      child: TextField(
+        decoration: InputDecoration(
+          labelText: 'Votre texte',
+          border: OutlineInputBorder(),
+        ),
+      ),
+    ),
+  ),
+)
+ Align est plus flexible : on peut choisir Alignment.topCenter, Alignment.bottomLeft, etc. selon les besoins.

@@ -1,0 +1,45 @@
+Ajouter un compteur de caractère à la propriété counterText
+Méthode 1:Texte Fixe dans InputDecoration
+TextField(
+    decoration: InputDecoration(
+        labelText:'Message',
+        counterText:'0/ 100',
+        border: OutlineInputBorder(),
+    ),
+    maxLength: 100,
+)
+Affiche un texte fixe. Simple, mais non dynamique (ne se met pas à jour à la frappe).
+
+Méthode 2:Mise à jour en temps réel via TextEditingController
+class _MyFormState extends State<MyForm> {
+  final TextEditingController _ctrl = TextEditingController();
+  int _count = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _ctrl.addListener(() {
+      setState(() => _count = _ctrl.text.length);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return TextField(
+      controller: _ctrl,
+      maxLength: 100,
+      decoration: InputDecoration(
+        labelText: 'Message',
+        counterText: '$_count / 100',
+        border: OutlineInputBorder(),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+}
+Le compteur se met à jour à chaque frappe. addListener + setState permettent un affichage dynamique précis.
